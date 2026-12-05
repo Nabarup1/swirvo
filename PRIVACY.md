@@ -2,7 +2,7 @@
 
 *Version 1.0, 17 November 2026.*
 
-This policy covers **Swirvo** ("the app"): the Windows app, its Board and page tools, and the `swirvo` command-line tool. It's made by **Nabarup Ghosh**, India ("I", "me"). Contact: [GitHub Issues](https://github.com/Nabarup1/swirvo/issues).
+This policy covers **Swirvo** ("the app"): the Windows app, its Board and page tools, and the `swirvo` command-line tool, on Windows and Linux. Swirvo for Android shows ads and has its own policy: [PRIVACY-ANDROID.md](PRIVACY-ANDROID.md). It's made by **Nabarup Ghosh**, India ("I", "me"). Contact: [GitHub Issues](https://github.com/Nabarup1/swirvo/issues).
 
 ## The short version
 

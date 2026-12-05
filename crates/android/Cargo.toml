@@ -1,0 +1,31 @@
+[package]
+name = "swirvo-android"
+description = "The engine library behind Swirvo for Android: JSON requests from Kotlin over JNI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "swirvo"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["zstd"]
+zstd = ["swirvo-jobs/zstd"]
+
+[dependencies]
+swirvo-core.workspace = true
+swirvo-engines.workspace = true
+swirvo-jobs.workspace = true
+serde_json.workspace = true
+image.workspace = true
+jni-sys = "0.4.1"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

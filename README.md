@@ -172,6 +172,8 @@ User documentation (install, the wheel, the Board, every tool, the command line,
 | [16 · DOCX → PDF](docs/16-docx-to-pdf.md) | The built-in Word layout engine |
 | [17 · PDF and document tools](docs/17-pdf-and-document-tools.md) | Compress, stamps, pages, protection, clean-up, the options system |
 | [19 · AI assistants (MCP)](docs/19-ai-assistants-mcp.md) | `swirvo mcp`: tools and setup for Claude Desktop, Claude Code, Cursor, VS Code |
+| [20 · Android app](docs/20-android-app.md) | Swirvo for Android: the scanner and PDF tools on the same engine, ads, languages, tests |
+| [21 · Google Play](docs/21-play-store.md) | The store listing, Data safety answers, AdMob setup and release steps |
 
 ## Licence
 

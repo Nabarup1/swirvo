@@ -119,7 +119,7 @@ fn fonts() -> std::sync::Arc<usvg::fontdb::Database> {
         std::sync::OnceLock::new();
     DB.get_or_init(|| {
         let mut db = usvg::fontdb::Database::new();
-        db.load_system_fonts();
+        crate::load_system_fonts(&mut db);
         std::sync::Arc::new(db)
     })
     .clone()

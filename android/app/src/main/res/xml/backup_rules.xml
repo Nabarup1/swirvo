@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: settings back up, documents don't. -->
+<full-backup-content>
+    <exclude domain="file" path="library/" />
+    <exclude domain="file" path="engine/" />
+</full-backup-content>

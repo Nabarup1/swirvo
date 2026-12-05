@@ -12,6 +12,7 @@ const repo = join(site, '..');
 const copies = [
   ['CHANGELOG.md', 'src/generated/CHANGELOG.md'],
   ['PRIVACY.md', 'src/generated/PRIVACY.md'],
+  ['PRIVACY-ANDROID.md', 'src/generated/PRIVACY-ANDROID.md'],
   ['EULA.md', 'src/generated/EULA.md'],
   ['LICENSE.md', 'src/generated/LICENSE.md'],
   ['TRADEMARKS.md', 'src/generated/TRADEMARKS.md'],

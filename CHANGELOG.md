@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+- PDF watermark: a new **Solid** strength (fully opaque), for logos and signatures.
+
 ## 0.1.2 (2026-11-21)
 
 - **Linux: runs on far more systems.** The `swirvo` command-line tool is now built against glibc 2.28, so it runs on Ubuntu 18.10+, Debian 10+, RHEL/Rocky/Alma 8+, Fedora and Mint 20+ (0.1.1 needed Ubuntu 24.04 or newer).

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Documents never go to cloud backup; moving to a new phone (cable or Wi-Fi) brings them. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="library/" />
+        <exclude domain="file" path="engine/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="library/" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

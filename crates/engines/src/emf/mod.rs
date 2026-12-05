@@ -140,7 +140,7 @@ fn rasterize(pic: &Picture, scale: f32) -> Result<image::RgbaImage, EngineError>
     use resvg::{tiny_skia, usvg};
     let svg = svg::to_svg(pic);
     let mut opt = usvg::Options::default();
-    opt.fontdb_mut().load_system_fonts();
+    crate::load_system_fonts(opt.fontdb_mut());
     let tree = usvg::Tree::from_data(svg.as_bytes(), &opt).map_err(EngineError::decode)?;
     let size = tree.size();
     // The SVG is sized in points, which usvg turns into CSS pixels (96 per inch).

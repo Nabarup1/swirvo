@@ -11,10 +11,23 @@ use swirvo_core::{Capability, Engine, EngineError, StepRequest};
 /// Raster formats OCR accepts directly.
 pub const INPUTS: &[&str] = &["png", "jpg", "webp", "bmp", "tiff", "gif"];
 
+/// A recognizer supplied by the app hosting the engine (Android passes ML Kit in). Takes
+/// priority over the OS engine: words with their boxes, in the image's pixels.
+pub type Recognizer = dyn Fn(&image::RgbaImage) -> Result<Vec<Line>, EngineError> + Send + Sync;
+
+static RECOGNIZER: OnceLock<Box<Recognizer>> = OnceLock::new();
+
+/// Register the host's recognizer, once, before the first OCR call. False if one was
+/// already registered.
+pub fn set_recognizer(f: Box<Recognizer>) -> bool {
+    RECOGNIZER.set(f).is_ok()
+}
+
 /// Is an OCR engine available? Cheap: no engine is started.
 pub fn available() -> bool {
     static AVAIL: OnceLock<bool> = OnceLock::new();
-    *AVAIL.get_or_init(|| std::env::var_os("SWIRVO_NO_OCR").is_none() && engine_present())
+    RECOGNIZER.get().is_some()
+        || *AVAIL.get_or_init(|| std::env::var_os("SWIRVO_NO_OCR").is_none() && engine_present())
 }
 
 /// Windows always has its OCR engine; elsewhere Tesseract must be installed.
@@ -33,6 +46,17 @@ fn engine_present() -> bool {
 pub fn recognize(img: &image::RgbaImage) -> Result<String, EngineError> {
     if !available() {
         return Err(EngineError::Invalid("no OCR engine on this PC".into()));
+    }
+    if let Some(r) = RECOGNIZER.get() {
+        let lines = r(img)?;
+        let text: Vec<String> = lines
+            .iter()
+            .map(|l| {
+                let words: Vec<&str> = l.words.iter().map(|w| w.text.as_str()).collect();
+                words.join(" ")
+            })
+            .collect();
+        return Ok(text.join("\n"));
     }
     #[cfg(windows)]
     {
@@ -82,6 +106,9 @@ pub struct Line {
 pub fn recognize_lines(img: &image::RgbaImage) -> Result<Vec<Line>, EngineError> {
     if !available() {
         return Err(EngineError::Invalid("no OCR engine on this PC".into()));
+    }
+    if let Some(r) = RECOGNIZER.get() {
+        return r(img);
     }
     #[cfg(windows)]
     {

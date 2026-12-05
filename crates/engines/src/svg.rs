@@ -28,7 +28,7 @@ impl Engine for SvgEngine {
         let mut opt = usvg::Options::default();
         // Text in SVGs needs fonts. No resources_dir: external files referenced by the SVG
         // are never loaded.
-        opt.fontdb_mut().load_system_fonts();
+        crate::load_system_fonts(opt.fontdb_mut());
         let tree = usvg::Tree::from_data(&data, &opt).map_err(EngineError::decode)?;
         req.cancel.check()?;
         let size = tree.size();
@@ -54,7 +54,7 @@ impl Engine for SvgEngine {
 pub fn render_fit(path: &std::path::Path, max_side: u32) -> Result<image::RgbaImage, EngineError> {
     let data = std::fs::read(path)?;
     let mut opt = usvg::Options::default();
-    opt.fontdb_mut().load_system_fonts();
+    crate::load_system_fonts(opt.fontdb_mut());
     let tree = usvg::Tree::from_data(&data, &opt).map_err(EngineError::decode)?;
     let size = tree.size();
     let scale = max_side as f32 / size.width().max(size.height()).max(1.0);
