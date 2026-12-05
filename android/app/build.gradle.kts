@@ -106,6 +106,12 @@ android {
             // (cargo build -p swirvo-android). It keeps its settings in build/, never in
             // the desktop app's folder. Without the library, EngineTest is skipped.
             all { test ->
+                // A native library loads in one class loader per JVM, and the screen tests'
+                // app start loads the engine inside Robolectric's sandbox: one JVM per class.
+                test.forkEvery = 1
+                // The engine is an input, so a rebuilt library never gets cached results.
+                test.inputs.files(rootProject.fileTree("../target/debug") { include("libswirvo.so") })
+                    .withPropertyName("engineLibrary")
                 test.systemProperty("java.library.path", rootProject.file("../target/debug").path)
                 test.environment("SWIRVO_DATA_DIR", layout.buildDirectory.dir("test-engine").get().asFile.path)
             }

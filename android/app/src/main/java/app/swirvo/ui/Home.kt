@@ -375,9 +375,11 @@ fun DocRow(doc: Doc, selecting: Boolean, checked: Boolean, onClick: () -> Unit, 
 @Composable
 private fun ToolsList(onTool: (ToolId) -> Unit) {
     LazyColumn(contentPadding = PaddingValues(bottom = 16.dp)) {
+        // Keys must be unique across the whole list: the Protect section and the Protect
+        // tool share a name, and two rows with one key crash as soon as both are on screen.
         Group.entries.forEach { g ->
-            item(key = g.name) { SectionLabel(stringResource(g.title)) }
-            items(ToolId.entries.filter { it.group == g }, key = { it.name }) { t -> ToolRow(t) { onTool(t) } }
+            item(key = "group:${g.name}") { SectionLabel(stringResource(g.title)) }
+            items(ToolId.entries.filter { it.group == g }, key = { "tool:${it.name}" }) { t -> ToolRow(t) { onTool(t) } }
         }
     }
 }

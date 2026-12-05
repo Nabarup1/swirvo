@@ -2,8 +2,11 @@ package app.swirvo
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.ApplicationProvider
+import app.swirvo.core.Group
 import app.swirvo.core.ToolId
 import app.swirvo.ui.AppModel
 import app.swirvo.ui.Screen
@@ -70,6 +73,17 @@ class ScreensTest {
     fun tools() {
         model.homeTab = 1
         shoot("03-tools")
+    }
+
+    @Test
+    fun toolsToTheEnd() {
+        model.homeTab = 1
+        compose.setContent { SwirvoTheme { SwirvoRoot(model) } }
+        // The last screenful has a section header and tools on it together: two rows with
+        // the same key crash right here.
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(Group.entries.size + ToolId.entries.size - 1)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/03b-tools-end.png")
     }
 
     @Test
