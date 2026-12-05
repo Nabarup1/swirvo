@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 ## [Unreleased]
 
 - PDF watermark: a new **Solid** strength (fully opaque), for logos and signatures.
+- Security: the spreadsheet reader is updated (calamine 0.39). Before, a crafted `.xls`, `.xlsb` or `.ods` file could crash a conversion or use up memory.
 
 ## 0.1.2 (2026-11-21)
 
