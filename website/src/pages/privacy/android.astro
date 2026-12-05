@@ -1,0 +1,9 @@
+---
+import Page from '../../layouts/Page.astro';
+import LegalDoc from '../../components/LegalDoc.astro';
+import { compiledContent } from '../../generated/PRIVACY-ANDROID.md';
+const html = await compiledContent();
+---
+<Page title="Privacy policy for Android" eyebrow="Legal" lead="Your documents stay on your phone. The app is free with ads from Google, and this is what that means, in plain words.">
+  <LegalDoc html={html} source="PRIVACY-ANDROID.md" />
+</Page>

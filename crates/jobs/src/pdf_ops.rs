@@ -97,7 +97,13 @@ pub fn fields(tool: Tool) -> &'static [Field] {
         Field::choice(
             "strength",
             "Strength",
-            &[("0.15", "Light"), ("0.25", "Medium"), ("0.4", "Strong")],
+            &[
+                ("0.15", "Light"),
+                ("0.25", "Medium"),
+                ("0.4", "Strong"),
+                // Logos and signatures.
+                ("1", "Solid"),
+            ],
             "0.25",
         ),
         Field::choice(

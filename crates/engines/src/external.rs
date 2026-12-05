@@ -18,16 +18,19 @@ const AUDIO: &[&str] = &[
 const VIDEO_OUT: &[&str] = &["mp4", "mkv", "webm", "mov", "avi", "gif"];
 const AUDIO_OUT: &[&str] = &["mp3", "m4a", "aac", "wav", "flac", "ogg", "opus", "aiff"];
 
-/// Find an executable: explicit candidates first, then every PATH entry. Only native
-/// programs count: under WSL, Windows `.exe`s on the shared PATH can't open Linux paths.
+/// Find an executable: explicit candidates first, then every PATH entry, then the package
+/// managers' folders. Only native programs count: under WSL, Windows `.exe`s on the shared
+/// PATH can't open Linux paths. Relative PATH entries are skipped, so a program in
+/// whatever folder we were started from is never picked up by accident.
 pub(crate) fn which(names: &[&str], extra: &[PathBuf]) -> Option<PathBuf> {
     let native =
         |p: &Path| cfg!(windows) == p.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"));
     if let Some(p) = extra.iter().find(|p| native(p) && p.is_file()) {
         return Some(p.clone());
     }
-    let path = std::env::var_os("PATH")?;
-    for dir in std::env::split_paths(&path) {
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    let dirs = std::env::split_paths(&path).chain(package_dirs());
+    for dir in dirs.filter(|d| d.is_absolute()) {
         for n in names.iter().filter(|n| native(Path::new(n))) {
             let p = dir.join(n);
             if p.is_file() {
@@ -36,6 +39,19 @@ pub(crate) fn which(names: &[&str], extra: &[PathBuf]) -> Option<PathBuf> {
         }
     }
     None
+}
+
+/// Where Homebrew and MacPorts put programs. A Mac app opened from the Dock or Finder (Claude
+/// Desktop starting `swirvo mcp`, say) gets only /usr/bin:/bin:/usr/sbin:/sbin as its PATH.
+fn package_dirs() -> Vec<PathBuf> {
+    if cfg!(target_os = "macos") {
+        // Homebrew on Apple silicon, Homebrew on Intel, MacPorts.
+        ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"]
+            .map(PathBuf::from)
+            .to_vec()
+    } else {
+        Vec::new()
+    }
 }
 
 fn local_app_data() -> Option<PathBuf> {
@@ -106,6 +122,14 @@ pub fn libreoffice_exe() -> Option<PathBuf> {
     lo_extra.push(PathBuf::from("/usr/bin/soffice"));
     lo_extra.push(PathBuf::from("/usr/lib/libreoffice/program/soffice"));
     lo_extra.push(PathBuf::from("/opt/libreoffice/program/soffice"));
+    if cfg!(target_os = "macos") {
+        // The app bundle, installed for everyone or just for this user.
+        let bundle = Path::new("LibreOffice.app/Contents/MacOS/soffice");
+        lo_extra.push(Path::new("/Applications").join(bundle));
+        if let Some(home) = std::env::var_os("HOME") {
+            lo_extra.push(PathBuf::from(home).join("Applications").join(bundle));
+        }
+    }
     which(&["soffice.exe", "soffice", "libreoffice"], &lo_extra)
 }
 

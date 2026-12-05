@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Swirvo</string>
+
+    <!-- Home -->
+    <string name="files">Files</string>
+    <string name="file">File</string>
+    <string name="tools">Tools</string>
+    <string name="scan">Scan</string>
+    <string name="import_">Import</string>
+    <string name="import_photos">Photos</string>
+    <string name="import_files">Files</string>
+    <string name="search">Search</string>
+    <string name="search_files">Search files</string>
+    <string name="settings">Settings</string>
+    <string name="empty_title">Scan your first document</string>
+    <string name="empty_body">Or import a PDF, a photo or an Office file. Your files stay on this phone.</string>
+    <string name="no_matches">No files match.</string>
+    <string name="merge">Merge</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="delete_one">Delete this file?</string>
+    <string name="delete_body">This can\'t be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="more">More options</string>
+    <!-- Start of a scan's file name: "Scan 2026-12-04 14.32.pdf" -->
+    <string name="scan_name">Scan</string>
+    <!-- Start of the file name for text shared from another app -->
+    <string name="text_name">Note</string>
+
+    <!-- Tool groups -->
+    <string name="group_make">Make a PDF</string>
+    <string name="group_change">Change a PDF</string>
+    <string name="group_protect">Sign and protect</string>
+    <string name="group_extract">Get content out</string>
+
+    <!-- Tools: name and one line about each -->
+    <string name="t_scan">Scan</string>
+    <string name="d_scan">Use the camera. Edges and shadows are fixed for you.</string>
+    <string name="t_photos">Photos to PDF</string>
+    <string name="d_photos">Turn photos into one PDF.</string>
+    <string name="t_documents">Documents to PDF</string>
+    <string name="d_documents">Word, Excel, PowerPoint, text or ebooks.</string>
+    <string name="t_merge">Merge PDFs</string>
+    <string name="d_merge">Join PDFs into one, in the order you choose.</string>
+    <string name="t_compress">Compress</string>
+    <string name="d_compress">Make a PDF smaller to send.</string>
+    <string name="t_split">Split</string>
+    <string name="d_split">Every page as its own PDF, or only the pages you need.</string>
+    <string name="t_rotate">Rotate</string>
+    <string name="d_rotate">Turn every page.</string>
+    <string name="t_numbers">Page numbers</string>
+    <string name="d_numbers">Number every page.</string>
+    <string name="t_watermark">Watermark</string>
+    <string name="d_watermark">Stamp a word like DRAFT across the pages.</string>
+    <string name="t_sign">Sign</string>
+    <string name="d_sign">Draw your signature and put it on a page.</string>
+    <string name="t_protect">Add a password</string>
+    <string name="d_protect">Only people with the password can open it.</string>
+    <string name="t_unlock">Remove the password</string>
+    <string name="d_unlock">Save a copy that opens without a password.</string>
+    <string name="t_word">PDF to Word</string>
+    <string name="d_word">Turn a PDF into a document you can edit.</string>
+    <string name="t_pictures">PDF to pictures</string>
+    <string name="d_pictures">Save each page as a picture.</string>
+    <string name="t_text">Copy text</string>
+    <string name="d_text">Read the words from a scan, a photo or a PDF.</string>
+    <string name="t_searchable">Make searchable</string>
+    <string name="d_searchable">Lets you search and copy the words in a scan.</string>
+
+    <!-- Running a tool -->
+    <string name="from_swirvo">From Swirvo</string>
+    <string name="from_phone">From phone</string>
+    <string name="choose_two">Choose at least two files.</string>
+    <string name="nothing_to_pick">No suitable files in Swirvo yet. Use From phone.</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="start">Start</string>
+    <string name="next">Next</string>
+    <string name="working">Working…</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="done">Done</string>
+    <string name="saved_in_swirvo">Saved in Swirvo.</string>
+    <string name="try_again">Try again</string>
+    <string name="err_generic">Something went wrong</string>
+    <string name="err_open">Couldn\'t open that file.</string>
+    <string name="err_scanner">The scanner isn\'t available. Update Google Play services and try again.</string>
+
+    <!-- Tool choices -->
+    <string name="quality">Quality</string>
+    <string name="q_best">Best</string>
+    <string name="q_balanced">Balanced</string>
+    <string name="q_smallest">Smallest</string>
+    <string name="split_how">Split into</string>
+    <string name="split_each">Every page</string>
+    <string name="split_pick">Only these pages</string>
+    <string name="pages_label">Pages</string>
+    <string name="turn">Turn</string>
+    <string name="turn_right">Right</string>
+    <string name="turn_half">Upside down</string>
+    <string name="turn_left">Left</string>
+    <string name="style">Style</string>
+    <string name="position">Position</string>
+    <string name="pos_bottom_center">Bottom</string>
+    <string name="pos_bottom_right">Bottom right</string>
+    <string name="pos_top_right">Top right</string>
+    <string name="watermark_text">Text</string>
+    <string name="watermark_hint">e.g. DRAFT</string>
+    <string name="colour">Colour</string>
+    <string name="c_red">Red</string>
+    <string name="c_grey">Grey</string>
+    <string name="c_blue">Blue</string>
+    <string name="c_black">Black</string>
+    <string name="strength">Strength</string>
+    <string name="s_light">Light</string>
+    <string name="s_medium">Medium</string>
+    <string name="s_strong">Strong</string>
+    <string name="password">Password</string>
+    <string name="current_password">Its password</string>
+    <string name="password_note">Keep it somewhere safe. Without it, the PDF can\'t be opened.</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="format">Format</string>
+
+    <!-- Document -->
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="text">Text</string>
+    <string name="rename">Rename</string>
+    <string name="open_with">Open with</string>
+    <string name="add_pages">Add pages</string>
+    <string name="rotate_page">Rotate page</string>
+    <string name="delete_page">Delete page</string>
+    <string name="no_preview">There\'s no preview for this kind of file.</string>
+    <string name="cant_preview_pdf">This PDF can\'t be shown. It may be protected with a password.</string>
+    <string name="no_app">No app on this phone can open this file.</string>
+
+    <!-- Sign -->
+    <string name="sign_here">Sign here</string>
+    <string name="clear">Clear</string>
+    <string name="place_hint">Drag to move. Pinch to resize. Tap to place.</string>
+    <string name="previous_page">Previous page</string>
+    <string name="next_page">Next page</string>
+    <string name="add_signature">Add signature</string>
+    <string name="signed_done">Signed copy saved.</string>
+    <!-- End of a signed copy's file name: "Contract signed.pdf" -->
+    <string name="signed_suffix">signed</string>
+
+    <!-- Text -->
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="no_text">No text found.</string>
+
+    <!-- Settings -->
+    <string name="language">Language</string>
+    <string name="system_default">Phone\'s language</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="default_quality">Compression quality</string>
+    <string name="text_recognition">Text recognition</string>
+    <string name="script_auto">Automatic</string>
+    <string name="script_latin">Latin (English, Spanish, French…)</string>
+    <string name="script_devanagari">Devanagari (Hindi, Marathi, Nepali)</string>
+    <string name="script_chinese">Chinese</string>
+    <string name="script_japanese">Japanese</string>
+    <string name="script_korean">Korean</string>
+    <string name="privacy_note">Your files stay on this phone. Ads use the internet.</string>
+    <string name="ad_privacy">Ad privacy choices</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="licences">Open-source licences</string>
+    <string name="rate">Rate Swirvo</string>
+    <string name="version">Version</string>
+    <!-- A file changed less than a minute ago -->
+    <string name="just_now">Just now</string>
+
+    <plurals name="pages">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <plurals name="selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="one">Delete %d file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
+</resources>

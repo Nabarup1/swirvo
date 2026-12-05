@@ -5,6 +5,7 @@ const PAGES: Record<string, string> = {
   'LICENSE.md': '/license',
   'EULA.md': '/terms',
   'PRIVACY.md': '/privacy',
+  'PRIVACY-ANDROID.md': '/privacy/android',
   'TRADEMARKS.md': '/trademarks',
   'CHANGELOG.md': '/changelog',
   'docs/19-ai-assistants-mcp.md': '/ai',

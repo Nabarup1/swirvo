@@ -2,7 +2,7 @@
 
 *Version 1.0, 17 November 2026.*
 
-This policy covers **Swirvo** ("the app"): the Windows app, its Board and page tools, and the `swirvo` command-line tool. It's made by **Nabarup Ghosh**, India ("I", "me"). Contact: [GitHub Issues](https://github.com/Nabarup1/swirvo/issues).
+This policy covers **Swirvo** ("the app"): the Windows app, its Board and page tools, and the `swirvo` command-line tool, on Windows, Linux and macOS. Swirvo for Android shows ads and has its own policy: [PRIVACY-ANDROID.md](PRIVACY-ANDROID.md). It's made by **Nabarup Ghosh**, India ("I", "me"). Contact: [GitHub Issues](https://github.com/Nabarup1/swirvo/issues).
 
 ## The short version
 
@@ -14,7 +14,7 @@ This policy covers **Swirvo** ("the app"): the Windows app, its Board and page t
 
 - Files you convert or edit are read and written **only on your computer**. Results are saved next to the original, or in a folder you choose. **Your original is never changed.**
 - While a conversion runs, the app may write temporary files on your computer. It deletes them when the job finishes.
-- **Text recognition (OCR)** uses the engine built into Windows (Tesseract on Linux). It runs on your computer.
+- **Text recognition (OCR)** uses the engine built into Windows (Tesseract on Linux and macOS, if installed). It runs on your computer.
 - **Other programs you installed.** If you have Microsoft Office, LibreOffice or FFmpeg, the app may hand your file to that program **on your computer** to convert it. Those programs' own privacy terms apply to them.
 - **Signing.** When you sign a PDF, the name on your certificate, the signing time, and any reason or location you type are written into **that PDF**. Anyone you send it to can see them.
 - **Metadata.** Converted files may keep information from the original, such as author or creation date. The *Remove hidden data* and *Strip metadata* tools remove it.
@@ -25,7 +25,7 @@ To show the wheel, the app needs to know when you press **Shift, Ctrl or Alt** w
 
 ## What the app stores on your computer
 
-The app keeps a small settings file in your user profile: `%LOCALAPPDATA%\Swirvo` on Windows, `~/.local/share/swirvo` on Linux. It contains:
+The app keeps a small settings file in your user profile: `%LOCALAPPDATA%\Swirvo` on Windows, `~/.local/share/swirvo` on Linux and macOS. It contains:
 
 - your settings, including any destination folders you chose;
 - which conversions you use and when (for example "HEIC → JPG"), so the wheel can put your favourites first.

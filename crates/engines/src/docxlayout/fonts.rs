@@ -28,7 +28,7 @@ fn system() -> &'static System {
     static SYS: OnceLock<System> = OnceLock::new();
     SYS.get_or_init(|| {
         let mut db = fontdb::Database::new();
-        db.load_system_fonts();
+        crate::load_system_fonts(&mut db);
         #[cfg(target_os = "linux")]
         {
             let win = std::path::Path::new("/mnt/c/Windows/Fonts");

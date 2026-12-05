@@ -83,6 +83,7 @@ Or get the latest **[release](https://github.com/Nabarup1/swirvo/releases/latest
   ```
 
   Or download `swirvo_<version>_amd64.deb` (Debian, Ubuntu, Mint: `sudo apt install ./swirvo_*.deb`) or the `.tar.gz` from the release. Runs on any distribution from about 2018 on (glibc 2.28+: Ubuntu 18.10+, Debian 10+, RHEL 8+, Fedora, Mint 20+). The Linux desktop app (wheel and Board) isn't ready yet.
+- **macOS 11 (Big Sur) or later, Apple silicon and Intel:** the `swirvo` command-line tool, one file for both kinds of Mac. Install it with the same line as on Linux (Terminal, no admin password). Or download `swirvo-cli-<version>-macos-universal.tar.gz` from the release; it isn't notarized by Apple yet, so if a browser downloaded it and macOS refuses to open it, run `xattr -d com.apple.quarantine swirvo` once. The Mac desktop app (wheel and Board) isn't ready yet.
 
 **"Windows protected your PC"?** The GitHub downloads aren't code-signed yet, so SmartScreen warns about them. Click **More info → Run anyway**, or install from the [Microsoft Store](https://apps.microsoft.com/detail/9NPGWFBVTDJQ) instead, which has no warning.
 
@@ -116,7 +117,7 @@ Tools: `convert_files`, `run_tool`, `extract_text`, `list_tools`, `list_formats`
 
 ## Build from source
 
-Rust (stable, 2024 edition) on Windows or Linux:
+Rust (stable, 2024 edition) on Windows, Linux or macOS (with the Xcode Command Line Tools):
 
 ```bash
 cargo build --release -p swirvo-cli
@@ -172,6 +173,9 @@ User documentation (install, the wheel, the Board, every tool, the command line,
 | [16 · DOCX → PDF](docs/16-docx-to-pdf.md) | The built-in Word layout engine |
 | [17 · PDF and document tools](docs/17-pdf-and-document-tools.md) | Compress, stamps, pages, protection, clean-up, the options system |
 | [19 · AI assistants (MCP)](docs/19-ai-assistants-mcp.md) | `swirvo mcp`: tools and setup for Claude Desktop, Claude Code, Cursor, VS Code |
+| [20 · Android app](docs/20-android-app.md) | Swirvo for Android: the scanner and PDF tools on the same engine, ads, languages, tests |
+| [21 · Google Play](docs/21-play-store.md) | The store listing, Data safety answers, AdMob setup and release steps |
+| [22 · macOS](docs/22-macos.md) | The Mac command-line tool: build on GitHub's Macs, tests, signing, what the desktop app needs |
 
 ## Licence
 

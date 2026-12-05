@@ -7,8 +7,9 @@ dependencies only; build tools and proc-macros don't ship), and copies each crat
 files, including licences of assets bundled inside crates (hayro's Foxit fonts and Adobe
 CMaps, for example).
 
-Usage: scripts/third-party-notices.py [OUT] [--target TRIPLE]
-Default OUT is dist/THIRD-PARTY-NOTICES.txt; default target x86_64-pc-windows-msvc.
+Usage: scripts/third-party-notices.py [OUT] [--target TRIPLE] [--root CRATE]
+Default OUT is dist/THIRD-PARTY-NOTICES.txt; default target x86_64-pc-windows-msvc; default
+roots the Windows binaries (the Android app passes --root swirvo-android).
 Standard library only; runs `cargo metadata --offline`.
 """
 
@@ -27,6 +28,9 @@ target = "x86_64-pc-windows-msvc"
 if "--target" in sys.argv:
     target = sys.argv[sys.argv.index("--target") + 1]
     args = [a for a in args if a != target]
+if "--root" in sys.argv:
+    ROOTS = [sys.argv[sys.argv.index("--root") + 1]]
+    args = [a for a in args if a != ROOTS[0]]
 out = pathlib.Path(args[0]) if args else repo / "dist" / "THIRD-PARTY-NOTICES.txt"
 
 meta = json.loads(

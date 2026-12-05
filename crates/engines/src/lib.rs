@@ -40,6 +40,18 @@ pub fn text_from_bytes(bytes: &[u8]) -> String {
     text::from_bytes(bytes)
 }
 
+/// Load the OS's fonts into `db`. `fontdb` doesn't look anywhere on Android, so its font
+/// folders are added by hand there; everywhere else this is `load_system_fonts`.
+pub fn load_system_fonts(db: &mut fontdb::Database) {
+    db.load_system_fonts();
+    #[cfg(target_os = "android")]
+    for dir in ["/system/fonts", "/product/fonts", "/system/product/fonts"] {
+        if std::path::Path::new(dir).is_dir() {
+            db.load_fonts_dir(dir);
+        }
+    }
+}
+
 /// Every built-in engine, plus engine packs found on this PC (FFmpeg, LibreOffice) and the
 /// engines Windows/Linux already ship (bsdtar, WIC codecs, OCR).
 pub fn all() -> Vec<Box<dyn Engine>> {
