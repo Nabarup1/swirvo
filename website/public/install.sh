@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the Swirvo command-line tool on Linux.
+# Install the Swirvo command-line tool on Linux or macOS.
 #
 #   curl -fsSL https://raw.githubusercontent.com/Nabarup1/swirvo/main/install.sh | sh
 #
@@ -16,13 +16,26 @@ say() { printf '%s\n' "$*"; }
 fail() { printf 'swirvo install: %s\n' "$*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || fail "needs '$1'; install it and try again"; }
 
-[ "$(uname -s)" = "Linux" ] || fail "this script is for Linux. On Windows, get Swirvo from the Microsoft Store: https://apps.microsoft.com/detail/9NPGWFBVTDJQ"
-
-case "$(uname -m)" in
-    x86_64 | amd64) arch="x64" ;;
-    aarch64 | arm64) arch="arm64" ;;
-    *) fail "no build for $(uname -m) yet; build from source: https://github.com/$repo#build-from-source" ;;
+case "$(uname -s)" in
+    Linux) os="linux" ;;
+    Darwin) os="macos" ;;
+    *) fail "this script is for Linux and macOS. On Windows, get Swirvo from the Microsoft Store: https://apps.microsoft.com/detail/9NPGWFBVTDJQ" ;;
 esac
+
+if [ "$os" = "macos" ]; then
+    major="$(sw_vers -productVersion 2>/dev/null | cut -d . -f 1)"
+    [ "${major:-0}" -ge 11 ] 2>/dev/null || fail "needs macOS 11 (Big Sur) or later"
+    # One file runs on Apple silicon and Intel Macs.
+    arch="universal"
+    label="macOS"
+else
+    case "$(uname -m)" in
+        x86_64 | amd64) arch="x64" ;;
+        aarch64 | arm64) arch="arm64" ;;
+        *) fail "no build for $(uname -m) yet; build from source: https://github.com/$repo#build-from-source" ;;
+    esac
+    label="Linux $arch"
+fi
 
 need tar
 need gzip
@@ -55,12 +68,12 @@ else
     bin_dir="$HOME/.local/bin"
 fi
 
-name="swirvo-cli-$version-linux-$arch"
+name="swirvo-cli-$version-$os-$arch"
 base="https://github.com/$repo/releases/download/v$version"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
-say "Downloading Swirvo $version for Linux $arch..."
+say "Downloading Swirvo $version for $label..."
 fetch "$base/$name.tar.gz" "$tmp/$name.tar.gz" || fail "download failed: $base/$name.tar.gz"
 fetch "$base/$name.tar.gz.sha256" "$tmp/$name.tar.gz.sha256" || fail "checksum download failed"
 
@@ -90,8 +103,16 @@ say "Licence and notices: $doc_dir"
 case ":$PATH:" in
     *":$bin_dir:"*) say "Try it: swirvo convert photo.png --to webp" ;;
     *)
+        rc="~/.bashrc or ~/.profile"
+        [ "$os" = "macos" ] && rc="~/.zshrc"
         say ""
-        say "$bin_dir is not on your PATH yet. Add this line to ~/.bashrc or ~/.profile, then open a new terminal:"
+        say "$bin_dir is not on your PATH yet. Add this line to $rc, then open a new terminal:"
         say "  export PATH=\"$bin_dir:\$PATH\""
         ;;
 esac
+if [ "$os" = "macos" ]; then
+    # Apps opened from the Dock don't read the shell's PATH.
+    say ""
+    say "For Claude Desktop and other AI apps, use the full path as the MCP server's command:"
+    say "  \"command\": \"$bin_dir/swirvo\", \"args\": [\"mcp\"]"
+fi

@@ -1,0 +1,60 @@
+name: macos
+
+# The Mac download: the `swirvo` command-line tool as one universal binary (Apple silicon and
+# Intel, macOS 11+), built, packaged and smoke-tested on GitHub's Mac runners. Apple licenses
+# its build tools for Apple hardware only, so it is never cross-compiled.
+# release.yml calls this for each release. Pull requests that change the Mac packaging run it
+# too, and so can `gh workflow run macos.yml --ref <branch>`; those runs release nothing.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/macos.yml
+      - scripts/package-macos.sh
+      - scripts/smoke-test-macos.sh
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: |
+          cargo build --release --locked -p swirvo-cli --target aarch64-apple-darwin
+          cargo build --release --locked -p swirvo-cli --target x86_64-apple-darwin
+      - name: Fetch every dependency (the licence notices read them offline)
+        run: cargo fetch --locked
+      - name: Package
+        run: |
+          # The release's tag, or the workspace version for a trial run.
+          version="${TAG#v}"
+          [ -n "$version" ] || version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          python3 -I scripts/third-party-notices.py notices.txt --target aarch64-apple-darwin
+          scripts/package-macos.sh target/aarch64-apple-darwin/release/swirvo \
+            target/x86_64-apple-darwin/release/swirvo "$version" notices.txt out
+      - name: Smoke test
+        run: scripts/smoke-test-macos.sh out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: out/*

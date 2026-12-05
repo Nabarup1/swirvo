@@ -33,6 +33,7 @@ The command is `swirvo mcp`. Installing Swirvo (from the Microsoft Store, or by 
 | Microsoft Store | `swirvo` |
 | Unzipped, not installed | the full path to `swirvo-cli.exe` in that folder |
 | Linux (install script or `.deb`) | `swirvo` (the script installs to `~/.local/bin`) |
+| macOS (install script) | the full path, `/Users/<you>/.local/bin/swirvo`: apps opened from the Dock don't see your Terminal PATH. The script prints it. |
 
 The examples below use `swirvo`. If you installed Swirvo while the AI app was open, restart the app so it sees the new PATH; or put the full path instead (double the backslashes inside JSON).
 
@@ -99,5 +100,5 @@ Start `swirvo mcp` (or the full path to `swirvo-cli.exe` with `mcp`) as a stdio 
 
 - **Give absolute paths.** The server resolves relative paths against its own working folder, which depends on the client.
 - **Access:** the server can read any file your user account can, and writes new files next to them. It never deletes or overwrites anything, and makes no network connections.
-- **Windows-only engines** (OCR, Media Foundation video/audio, HEIC/AVIF/RAW through Windows codecs, Microsoft Office) aren't available on Linux; `list_formats` and `list_tools` show what this PC can do.
+- **Windows-only engines** (OCR, Media Foundation video/audio, HEIC/AVIF/RAW through Windows codecs, Microsoft Office) aren't available on Linux or macOS. There, OCR uses Tesseract and audio/video uses FFmpeg when installed (on a Mac, Homebrew's or MacPorts' are found even without PATH), and LibreOffice adds Office formats. `list_formats` and `list_tools` show what this computer can do.
 - Implementation: `crates/cli/src/mcp.rs` (JSON-RPC 2.0 over stdio, no extra dependencies).

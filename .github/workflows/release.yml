@@ -1,7 +1,7 @@
 name: release
 
 # Push a version tag (for example `git tag v0.1.0 && git push origin v0.1.0`) to build the
-# Windows and Linux downloads and publish them as a GitHub Release.
+# Windows, Linux and macOS downloads and publish them as a GitHub Release.
 on:
   push:
     tags: ["v*"]
@@ -114,8 +114,14 @@ jobs:
           name: linux-${{ matrix.arch }}
           path: out/*
 
+  macos:
+    # Built and smoke-tested on GitHub's Mac runners; see macos.yml.
+    uses: ./.github/workflows/macos.yml
+    with:
+      tag: ${{ github.event.inputs.tag || github.ref_name }}
+
   publish:
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

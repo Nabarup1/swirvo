@@ -4,6 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+- **macOS (Apple silicon and Intel):** the `swirvo` command-line tool and MCP server, one universal file for macOS 11 or later. Same one-line install as Linux: `curl -fsSL https://raw.githubusercontent.com/Nabarup1/swirvo/main/install.sh | sh`.
+- On a Mac, Swirvo finds Tesseract and FFmpeg from Homebrew or MacPorts, and LibreOffice in Applications, even when an app opened from the Dock starts it.
+- Programs found through PATH must be at an absolute path; a relative PATH entry is skipped, so nothing is picked up from the current folder by accident.
 - PDF watermark: a new **Solid** strength (fully opaque), for logos and signatures.
 - Security: the spreadsheet reader is updated (calamine 0.39). Before, a crafted `.xls`, `.xlsb` or `.ods` file could crash a conversion or use up memory.
 
